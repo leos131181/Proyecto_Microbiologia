@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Cultivos - Laboratorio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef1f4;
+            color: #333;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #004085;
+            margin-bottom: 10px;
+        }
+        h1 { font-size: 1.8em; }
+        h2 {
+            font-size: 1.4em;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        .home-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 50px 0;
+        }
+        .btn-home {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease, transform 0.2s;
+            min-width: 250px;
+            text-align: center;
+        }
+        .btn-home:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .search-section, .form-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-section {
+            align-items: stretch;
+        }
+        .form-group {
+            flex: 1 1 180px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 3px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9em;
+        }
+        input, select, .file-input-wrapper input[type="file"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.9em;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus, .file-input-wrapper input[type="file"]:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+        .btn-primary {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-add:hover {
+            background-color: #218838;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: block;
+            width: auto;
+        }
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+        .btn-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin: 0 5px;
+        }
+        .btn-action:hover {
+            transform: scale(1.1);
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .input-group input, .input-group select {
+            flex-grow: 1;
+        }
+        .hidden {
+            display: none;
+        }
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            display: none;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.8em;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: left;
+        }
+        .results-table th {
+            background-color: #f2f2f2;
+        }
+        .search-button-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        #searchButton {
+            width: auto;
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 8px 12px;
+            background-color: #f0f0f0;
+            color: #555;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-name {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+            display: block;
+        }
+        .btn-report {
+            background-color: #28a745;
+            color: white;
+            padding: 5px 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8em;
+            text-decoration: none;
+        }
+        .btn-report:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingMessage" class="message success" style="display: block;">Cargando...</div>
+    <div class="container">
+        <h1>Registro de Cultivos</h1>
+
+        <div id="homeView">
+            <div class="home-section">
+                <button id="btnGenerarRegistro" class="btn-home hidden">Generar Registro</button>
+                <button id="btnBuscarRegistros" class="btn-home hidden">Buscar Registros</button>
+            </div>
+        </div>
+
+        <div id="searchView" class="hidden">
+            <button id="btnBackFromSearch" class="btn-back">Volver al Inicio</button>
+            <h2>Buscar Registros</h2>
+            <div class="search-section">
+                <div class="form-group">
+                    <label for="searchFechaInicio">Fecha Inicio:</label>
+                    <input type="date" id="searchFechaInicio">
+                </div>
+                <div class="form-group">
+                    <label for="searchFechaFin">Fecha Fin:</label>
+                    <input type="date" id="searchFechaFin">
+                </div>
+                <div class="form-group">
+                    <label for="searchNumAtencion">Número de Atención:</label>
+                    <input type="text" id="searchNumAtencion">
+                </div>
+                <div class="form-group">
+                    <label for="searchPaciente">Nombre del Paciente:</label>
+                    <input type="text" id="searchPaciente">
+                </div>
+                <div class="form-group">
+                    <label for="searchValidacion">Estado de Validación:</label>
+                    <select id="searchValidacion">
+                        <option value="todos">Todos</option>
+                        <option value="validado">Validado</option>
+                        <option value="no-validado">No validado</option>
+                    </select>
+                </div>
+                <div class="search-button-container">
+                    <button id="searchButton" class="btn-primary">Buscar</button>
+                </div>
+            </div>
+
+            <div id="searchResults" class="hidden">
+                <h2>Resultados de Búsqueda</h2>
+                <div style="overflow-x:auto;">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Paciente</th>
+                                <th>Num. de Atención</th>
+                                <th>Tipo de Muestra</th>
+                                <th>Quién Siembra</th>
+                                <th>Resultado</th>
+                                <th>Colonias</th>
+                                <th>Se Repica?</th>
+                                <th>Quién Repica</th>
+                                <th>Fecha Repique</th>
+                                <th>Médico</th>
+                                <th>Fecha Validación</th>
+                                <th>Informe</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="searchMessage" class="message"></div>
+        </div>
+
+        <div id="registerView" class="hidden">
+            <button id="btnBackFromRegister" class="btn-back">Volver al Inicio</button>
+            <form id="urocultivoForm">
+                <h2>Datos del Paciente</h2>
+                <input type="hidden" id="recordId">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="fecha">Fecha de Siembra:</label>
+                        <input type="date" id="fecha">
+                    </div>
+                    <div class="form-group">
+                        <label for="numeroAtencion">Número de Atención:</label>
+                        <input type="text" id="numeroAtencion">
+                    </div>
+                    <div class="form-group">
+                        <label for="paciente">Paciente:</label>
+                        <input type="text" id="paciente">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoPaciente">Ambulatorio / Internado:</label>
+                        <select id="tipoPaciente">
+                            <option value="Ambulatorio">Ambulatorio</option>
+                            <option value="Internado">Internado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2>Procesamiento de la Muestra y Resultados</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="tipoMuestra">Tipo de Muestra:</label>
+                        <div class="input-group">
+                            <select id="tipoMuestra">
+                                <option value="urocultivo">Urocultivo</option>
+                                <option value="coprocultivo">Coprocultivo</option>
+                                <option value="puntaDeCateter">Punta de Catéter</option>
+                                <option value="hueso">Hueso</option>
+                                <option value="materialesDeCirugia">Materiales de Cirugía</option>
+                                <option value="liquidoPleural">Líquido Pleural</option>
+                                <option value="liquidoCefalorraquideo">Líquido Cefalorraquídeo</option>
+                                <option value="liquidoPeritoneal">Líquido Peritoneal</option>
+                                <option value="liquidoArticular">Líquido Articular</option>
+                                <option value="liquidoDePuncion">Líquido de Punción</option>
+                            </select>
+                            <button type="button" class="btn-add" onclick="addNewOption('tipoMuestra')">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quienSiembra">Quién Siembra:</label>
+                        <div class="input-group">
+                            <select id="quienSiembra">
+                                <option value="operario1">Operario 1</option>
+                                <option value="operario2">Operario 2</option>
+                            </select>
+                            <button type="button" class="btn-add" onclick="addNewOption('quienSiembra')">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultado">Resultado:</label>
+                        <select id="resultado">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="noHuboDesarrollo">No hubo desarrollo</option>
+                            <option value="huboDesarrollo">Hubo desarrollo</option>
+                            <option value="floraPolimicrobiana">Flora polimicrobiana</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="coloniasSection">
+                        <label for="colonias">Colonias Desarrolladas:</label>
+                        <select id="colonias">
+                            <option value=">10^5">>10^5</option>
+                            <option value="10^4">10^4</option>
+                            <option value="10^3">10^3</option>
+                            <option value="levaduras">Presencia de levaduras</option>
+                            <option value="0">0</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="seRepica">Se Repica?:</label>
+                        <select id="seRepica">
+                            <option value="Si">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quienRepica">Quién Repica:</label>
+                        <div class="input-group">
+                            <select id="quienRepica">
+                                <option value="operario1">Operario 1</option>
+                                <option value="operario2">Operario 2</option>
+                            </select>
+                            <button type="button" class="btn-add" onclick="addNewOption('quienRepica')">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaRepique">Fecha del Repique:</label>
+                        <input type="date" id="fechaRepique">
+                    </div>
+                    <div class="form-group">
+                        <label for="medico">Médico a Avisar:</label>
+                        <div class="input-group">
+                            <select id="medico">
+                                <option value="medico1">Dr. Pérez</option>
+                                <option value="medico2">Dra. Gómez</option>
+                            </select>
+                            <button type="button" class="btn-add" onclick="addNewOption('medico')">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaValidacion">Fecha de Validación:</label>
+                        <input type="date" id="fechaValidacion">
+                    </div>
+                    <div class="form-group" style="flex: 1 1 100%;">
+                        <label for="informeDigital">Adjuntar Informe Digital (PDF):</label>
+                        <input type="file" id="informeDigital" accept="application/pdf">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Guardar Datos</button>
+            </form>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.3/firebase-storage.js"></script>
+    <script type="module">
+        console.log("Paso 1: Inicio del script.");
+        import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, where, orderBy, getDoc } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js";
+        import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-storage.js";
+
+        let db = null;
+        let storage = null;
+
+        console.log("Paso 2: Intentando importar la configuración de Firebase...");
+        import('./firebase_config.js')
+            .then(module => {
+                db = module.db;
+                storage = module.storage;
+                console.log("Paso 3: ¡Configuración de Firebase importada con éxito! Las variables `db` y `storage` están definidas.");
+                document.getElementById('loadingMessage').style.display = 'none';
+                
+                document.getElementById('btnGenerarRegistro').classList.remove('hidden');
+                document.getElementById('btnBuscarRegistros').classList.remove('hidden');
+
+                initializeApp();
+            })
+            .catch(error => {
+                console.error("Error al cargar la configuración de Firebase:", error);
+                document.getElementById('loadingMessage').textContent = "Error: No se pudo conectar a Firebase. Por favor, revisa tu archivo firebase_config.js.";
+                document.getElementById('loadingMessage').classList.remove('success');
+                document.getElementById('loadingMessage').classList.add('error');
+            });
+
+        function initializeApp() {
+            console.log("Paso 4: El programa principal `initializeApp()` se ha iniciado y las variables de Firebase están listas.");
+
+            const homeView = document.getElementById('homeView');
+            const searchView = document.getElementById('searchView');
+            const registerView = document.getElementById('registerView');
+            const btnGenerarRegistro = document.getElementById('btnGenerarRegistro');
+            const btnBuscarRegistros = document.getElementById('btnBuscarRegistros');
+            const btnBackFromSearch = document.getElementById('btnBackFromSearch');
+            const btnBackFromRegister = document.getElementById('btnBackFromRegister');
+            
+            const resultadoSelect = document.getElementById('resultado');
+            const coloniasSection = document.getElementById('coloniasSection');
+            const urocultivoForm = document.getElementById('urocultivoForm');
+            const searchButton = document.getElementById('searchButton');
+            const messageDiv = document.getElementById('message');
+            const searchMessageDiv = document.getElementById('searchMessage');
+            const searchResultsDiv = document.getElementById('searchResults');
+            const resultsBody = document.getElementById('resultsBody');
+            const formTitle = document.querySelector('#registerView h2');
+            const formSubmitButton = urocultivoForm.querySelector('button[type="submit"]');
+            const searchFechaInicio = document.getElementById('searchFechaInicio');
+            const searchFechaFin = document.getElementById('searchFechaFin');
+            const searchNumAtencion = document.getElementById('searchNumAtencion');
+            const searchPaciente = document.getElementById('searchPaciente');
+            const searchValidacion = document.getElementById('searchValidacion');
+
+            const showView = (viewId) => {
+                homeView.classList.add('hidden');
+                searchView.classList.add('hidden');
+                registerView.classList.add('hidden');
+                document.getElementById(viewId).classList.remove('hidden');
+            };
+            
+            btnGenerarRegistro.addEventListener('click', () => {
+                showView('registerView');
+                urocultivoForm.reset();
+                coloniasSection.classList.add('hidden');
+                formTitle.textContent = 'Datos del Paciente';
+                formSubmitButton.textContent = 'Guardar Datos';
+            });
+            
+            btnBuscarRegistros.addEventListener('click', async () => {
+                showView('searchView');
+                await searchRecords();
+            });
+
+            btnBackFromSearch.addEventListener('click', () => {
+                showView('homeView');
+            });
+            
+            btnBackFromRegister.addEventListener('click', () => {
+                showView('homeView');
+            });
+
+            resultadoSelect.addEventListener('change', () => {
+                if (resultadoSelect.value === 'huboDesarrollo') {
+                    coloniasSection.classList.remove('hidden');
+                } else {
+                    coloniasSection.classList.add('hidden');
+                }
+            });
+
+            window.addNewOption = function(selectId) {
+                const selectElement = document.getElementById(selectId);
+                let newOption = prompt("Ingrese la nueva opción:");
+                if (newOption && newOption.trim() !== '') {
+                    const newOptionElement = document.createElement('option');
+                    newOptionElement.value = newOption;
+                    newOptionElement.textContent = newOption;
+                    selectElement.appendChild(newOptionElement);
+                    selectElement.value = newOption;
+                }
+            };
+            
+            window.editRecord = async (recordId) => {
+                console.log("Paso 5: Intentando editar registro con ID:", recordId);
+                try {
+                    const docRef = doc(db, "registrosDeCultivos", recordId);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) {
+                        const recordToEdit = docSnap.data();
+                        showView('registerView');
+                        document.getElementById('recordId').value = docSnap.id;
+                        document.getElementById('fecha').value = recordToEdit.fecha;
+                        document.getElementById('numeroAtencion').value = recordToEdit.numeroAtencion;
+                        document.getElementById('paciente').value = recordToEdit.paciente;
+                        document.getElementById('tipoPaciente').value = recordToEdit.tipoPaciente;
+                        document.getElementById('tipoMuestra').value = recordToEdit.tipoMuestra;
+                        document.getElementById('quienSiembra').value = recordToEdit.quienSiembra;
+                        document.getElementById('resultado').value = recordToEdit.resultado;
+                        
+                        if (recordToEdit.resultado === 'huboDesarrollo') {
+                            coloniasSection.classList.remove('hidden');
+                            document.getElementById('colonias').value = recordToEdit.colonias;
+                        } else {
+                            coloniasSection.classList.add('hidden');
+                        }
+                        
+                        document.getElementById('seRepica').value = recordToEdit.seRepica;
+                        document.getElementById('quienRepica').value = recordToEdit.quienRepica;
+                        document.getElementById('fechaRepique').value = recordToEdit.fechaRepique;
+                        document.getElementById('medico').value = recordToEdit.medico;
+                        document.getElementById('fechaValidacion').value = recordToEdit.fechaValidacion;
+
+                        formTitle.textContent = 'Editar Registro';
+                        formSubmitButton.textContent = 'Actualizar Datos';
+                        window.scrollTo({ top: urocultivoForm.offsetTop, behavior: 'smooth' });
+                    }
+                } catch (e) {
+                    console.error("Error al obtener el documento para edición: ", e);
+                    showMessage('Error al cargar los datos para edición.', 'error');
+                }
+            };
+
+            window.deleteRecord = async (recordId) => {
+                console.log("Paso 6: Intentando eliminar registro con ID:", recordId);
+                if (confirm('¿Estás seguro de que deseas eliminar este registro?')) {
+                    try {
+                        await deleteDoc(doc(db, "registrosDeCultivos", recordId));
+                        searchRecords();
+                        showMessage('¡Registro eliminado con éxito!', 'success');
+                    } catch (e) {
+                        showMessage('Error al eliminar el registro.', 'error');
+                        console.error("Error deleting document: ", e);
+                    }
+                }
+            };
+            
+            const showMessage = (text, type) => {
+                messageDiv.textContent = text;
+                messageDiv.classList.remove('success', 'error');
+                messageDiv.classList.add(type);
+                messageDiv.style.display = 'block';
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 3000);
+            };
+
+            const searchRecords = async () => {
+                resultsBody.innerHTML = '';
+                searchMessageDiv.style.display = 'none';
+                searchResultsDiv.classList.add('hidden');
+                
+                console.log("Paso 7: Iniciando la función `searchRecords`.");
+
+                try {
+                    if (!db) {
+                        console.error("Paso 7a: Error crítico: La variable `db` no está definida.");
+                        searchMessageDiv.textContent = 'Error: No se pudo conectar a la base de datos para la búsqueda.';
+                        searchMessageDiv.classList.add('error');
+                        searchMessageDiv.style.display = 'block';
+                        return;
+                    }
+                    console.log("Paso 7b: El objeto `db` está definido. Procediendo a buscar datos.");
+                    const querySnapshot = await getDocs(collection(db, "registrosDeCultivos"));
+                    
+                    console.log("Paso 7c: Documentos obtenidos. Procesando los resultados.");
+                    const records = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                    const filteredRecords = records.filter(record => {
+                        const fechaInicio = searchFechaInicio.value;
+                        const fechaFin = searchFechaFin.value;
+                        const numAtencion = searchNumAtencion.value.toLowerCase();
+                        const paciente = searchPaciente.value.toLowerCase();
+                        const estadoValidacion = searchValidacion.value;
+                        
+                        const matchNumAtencion = !numAtencion || (record.numeroAtencion && record.numeroAtencion.toLowerCase().includes(numAtencion));
+                        const matchPaciente = !paciente || (record.paciente && record.paciente.toLowerCase().includes(paciente));
+                        const matchFecha = (!fechaInicio || (record.fecha && record.fecha >= fechaInicio)) && (!fechaFin || (record.fecha && record.fecha <= fechaFin));
+                        const matchValidacion = estadoValidacion === 'todos' || 
+                                                (estadoValidacion === 'validado' && record.fechaValidacion) || 
+                                                (estadoValidacion === 'no-validado' && !record.fechaValidacion);
+                        
+                        return matchNumAtencion && matchPaciente && matchFecha && matchValidacion;
+                    });
+
+                    if (filteredRecords.length > 0) {
+                        searchResultsDiv.classList.remove('hidden');
+                        filteredRecords.forEach(record => {
+                            const informeButton = record.informeUrl 
+                                ? `<a href="${record.informeUrl}" target="_blank" class="btn-report">Ver Informe</a>`
+                                : `<span>--</span>`;
+                            const row = `<tr>
+                                            <td>${record.fecha || '--'}</td>
+                                            <td>${record.paciente || '--'}</td>
+                                            <td>${record.numeroAtencion || '--'}</td>
+                                            <td>${record.tipoMuestra || '--'}</td>
+                                            <td>${record.quienSiembra || '--'}</td>
+                                            <td>${record.resultado || '--'}</td>
+                                            <td>${record.colonias || '--'}</td>
+                                            <td>${record.seRepica || '--'}</td>
+                                            <td>${record.quienRepica || '--'}</td>
+                                            <td>${record.fechaRepique || '--'}</td>
+                                            <td>${record.medico || '--'}</td>
+                                            <td>${record.fechaValidacion ? record.fechaValidacion : 'No Validado'}</td>
+                                            <td>${informeButton}</td>
+                                            <td>
+                                                <button class="btn-action edit" onclick="editRecord('${record.id}')">✏️</button>
+                                                <button class="btn-action delete" onclick="deleteRecord('${record.id}')">🗑️</button>
+                                            </td>
+                                        </tr>`;
+                            resultsBody.innerHTML += row;
+                        });
+                        console.log("Paso 7d: Resultados mostrados en la tabla.");
+                    } else {
+                        searchResultsDiv.classList.add('hidden');
+                        searchMessageDiv.textContent = 'No se encontraron registros que coincidan con la búsqueda.';
+                        searchMessageDiv.classList.add('error');
+                        searchMessageDiv.style.display = 'block';
+                        console.log("Paso 7d: No se encontraron resultados.");
+                    }
+                } catch (e) {
+                    console.error("Paso 7e: Error al obtener los documentos: ", e);
+                    searchMessageDiv.textContent = 'Error al realizar la búsqueda. Por favor, revisa la conexión.';
+                    searchMessageDiv.classList.add('error');
+                    searchMessageDiv.style.display = 'block';
+                }
+            };
+
+            searchButton.addEventListener('click', searchRecords);
+
+            urocultivoForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                console.log("Paso 8: Botón 'Guardar Datos' presionado.");
+                
+                if (!db || !storage) {
+                    console.error("Paso 8a: Error crítico: `db` o `storage` no están definidos en el momento de guardar los datos.");
+                    showMessage('Error: No se pudo conectar a la base de datos para guardar los datos. Intenta recargar la página.', 'error');
+                    return;
+                }
+                console.log("Paso 8b: El objeto `db` está definido. Procediendo a guardar datos.");
+
+                const recordId = document.getElementById('recordId').value;
+                const fileInput = document.getElementById('informeDigital');
+                const file = fileInput.files[0];
+                let informeUrl = '';
+
+                const fecha = document.getElementById('fecha').value;
+                const numeroAtencion = document.getElementById('numeroAtencion').value;
+                const paciente = document.getElementById('paciente').value;
+
+                if (!fecha && !numeroAtencion && !paciente) {
+                    showMessage('Debe completar al menos la Fecha de Siembra, Número de Atención o Nombre del Paciente.', 'error');
+                    return;
+                }
+
+                if (file) {
+                    try {
+                        console.log("Paso 8c: Se detectó un archivo. Subiendo a Storage...");
+                        const fileName = file.name || `informe_${Date.now()}_${Math.random().toString(36).substring(7)}.pdf`;
+                        const storageRef = ref(storage, `informes/${fileName}`);
+                        const snapshot = await uploadBytes(storageRef, file);
+                        informeUrl = await getDownloadURL(snapshot.ref);
+                        showMessage('Archivo subido con éxito.', 'success');
+                        console.log("Paso 8d: Archivo subido. URL:", informeUrl);
+                    } catch (e) {
+                        showMessage('Error al subir el archivo.', 'error');
+                        console.error("Error uploading file: ", e);
+                    }
+                }
+
+                const data = {
+                    fecha: fecha,
+                    paciente: paciente,
+                    numeroAtencion: numeroAtencion,
+                    tipoPaciente: document.getElementById('tipoPaciente').value,
+                    tipoMuestra: document.getElementById('tipoMuestra').value,
+                    quienSiembra: document.getElementById('quienSiembra').value,
+                    resultado: document.getElementById('resultado').value,
+                    colonias: document.getElementById('colonias').value,
+                    seRepica: document.getElementById('seRepica').value,
+                    quienRepica: document.getElementById('quienRepica').value,
+                    fechaRepique: document.getElementById('fechaRepique').value,
+                    medico: document.getElementById('medico').value,
+                    fechaValidacion: document.getElementById('fechaValidacion').value,
+                    informeUrl: informeUrl
+                };
+
+                if (recordId) {
+                    try {
+                        console.log("Paso 8e: Actualizando documento existente con ID:", recordId);
+                        const recordRef = doc(db, "registrosDeCultivos", recordId);
+                        await updateDoc(recordRef, data);
+                        showMessage('¡Registro actualizado con éxito!', 'success');
+                    } catch (e) {
+                        showMessage('Error al actualizar el registro.', 'error');
+                        console.error("Error updating document: ", e);
+                    }
+                } else {
+                    try {
+                        console.log("Paso 8f: Creando un nuevo documento en la colección `registrosDeCultivos`.");
+                        await addDoc(collection(db, "registrosDeCultivos"), data);
+                        showMessage('¡Datos guardados con éxito!', 'success');
+                    } catch (e) {
+                        console.error("Paso 8g: Error al agregar documento: ", e);
+                        showMessage('Error al guardar los datos.', 'error');
+                    }
+                }
+                
+                urocultivoForm.reset();
+                coloniasSection.classList.add('hidden');
+                document.getElementById('recordId').value = '';
+                console.log("Paso 9: Formulario reseteado.");
+            });
+            console.log("Paso 10: Los EventListeners han sido asignados.");
+        }
+    </script>
+</body>
+</html>
